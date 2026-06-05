@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Сохраненные данные</title>
+</head>
+<body>
+
+<h2>Сохраненные записи</h2>
+
+<ul>
+    {% for item in items %}
+        <li>
+            ID: {{ item.id }} <br>
+            <pre>{{ item.data }}</pre>
+        </li>
+    {% endfor %}
+</ul>
+
+<a href="/">Назад</a>
+
+</body>
+</html>

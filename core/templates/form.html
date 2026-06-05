@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тестовое задание</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<h2>Поля для сохранения</h2>
+
+<form id="dynamicForm">
+    <div id="inputs">
+        <input type="text" name="field0" placeholder="Поле 1">
+    </div>
+
+    <button type="button" id="add">добавить</button>
+    <button type="submit">сохранить</button>
+</form>
+
+<script>
+let counter = 1;
+
+$("#add").click(function () {
+    $("#inputs").append(
+        `<input type="text" name="field${counter}" placeholder="Поле ${counter+1}">`
+    );
+    counter++;
+});
+
+$("#dynamicForm").submit(function (e) {
+    e.preventDefault();
+
+    let data = {};
+
+    $("#inputs input").each(function () {
+        data[$(this).attr("name")] = $(this).val();
+    });
+
+    $.ajax({
+        url: "/save/",
+        type: "POST",
+        data: JSON.stringify(data),
+        contentType: "application/json",
+        success: function (res) {
+            window.location.href = "/list/";
+        }
+    });
+});
+</script>
+
+</body>
+</html>
